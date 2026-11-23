@@ -387,9 +387,7 @@ function masthead(b,latest){
   var prov=S(b.status)==='provisional', gap=dayDiff(latest.date,todayJST());
   var kids=[
     h('div',{class:'mast-meta'},[
-      h('span',{class:'mast-date',text:jpDate(b.date)}),
-      h('span',{class:'badge'+(prov?' prov':''),text:S(b.edition)||(prov?'暫定版':'確定版')}),
-      b.updatedAt?h('span',{text:'最終更新 '+stamp(b.updatedAt)}):null
+      h('span',{class:'mast-date',text:jpDate(b.date)})
     ]),
     h('h1',{text:b.headline}),
     b.lede?h('p',{class:'lede',text:b.lede}):null
