@@ -1,0 +1,36 @@
+{
+  "note": "動画は各放送局がYouTubeで公開しているライブ配信を、YouTubeの埋め込み機能でそのまま表示しています。配信していない時間や、埋め込みを許可していない配信は「YouTubeで開く」から視聴してください。並びと局はこのファイル（data/videos.json）で変えられます。",
+  "regions": [
+    {
+      "name": "米国",
+      "channels": [
+        { "name": "Bloomberg Television", "channelId": "UCIALMKvObZNtJ6AmdCLP7Lg", "desc": "米国・世界の市場ニュース（英語）" },
+        { "name": "CNBC Television", "channelId": "UCrp_UI8XtuYfpiqluWLD7Lw", "desc": "米国株・経済の番組（英語）" },
+        { "name": "Yahoo Finance", "channelId": "UCEAZeUIeJs0IjQiqTCdVSIg", "desc": "米国市場のライブ番組（英語）" }
+      ]
+    },
+    {
+      "name": "日本",
+      "channels": [
+        { "name": "ANNnewsCH", "channelId": "UCGCZAYq5Xxojl_tSXcVJhiQ", "desc": "テレビ朝日系のニュース" },
+        { "name": "TBS NEWS DIG", "channelId": "UC6AG81pAkf6Lbi_1VC5NmPA", "desc": "TBS系のニュース" },
+        { "name": "日テレNEWS", "channelId": "UCuTAXTexrhetbOe3zgskJBQ", "desc": "日本テレビ系のニュース" }
+      ]
+    },
+    {
+      "name": "欧州",
+      "channels": [
+        { "name": "DW News", "channelId": "UCknLrEdhRCp1aegoMqRaCZg", "desc": "ドイツの国際放送（英語）" },
+        { "name": "euronews", "channelId": "UCSrZ3UV4jOidv8ppoVuvW9Q", "desc": "欧州のニュース（英語）" },
+        { "name": "FRANCE 24 English", "channelId": "UCQfwfsi5VrQ8yKZ-UWmAEFg", "desc": "フランスの国際放送（英語）" },
+        { "name": "Sky News", "channelId": "UCoMdktPbSTixAyNGwb-UYkQ", "desc": "英国のニュース（英語）" }
+      ]
+    },
+    {
+      "name": "中東・その他",
+      "channels": [
+        { "name": "Al Jazeera English", "channelId": "UCNye-wNBqNL5ZzHSJj3l8Bg", "desc": "中東・世界のニュース（英語）" }
+      ]
+    }
+  ]
+}

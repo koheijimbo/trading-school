@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>政局×マーケット日報</title>
-<meta name="description" content="為替・株式取引に効くニュースと、政権・議会・日銀の構造を毎日まとめる日報。日付を切り替えて過去の号も読めます。">
-<meta property="og:title" content="政局×マーケット日報">
+<title>oculus veritas</title>
+<meta name="description" content="oculus veritas｜為替・株式取引に効くニュースと、政権・議会・日銀の構造、世界の資金の流れを毎日まとめる日報。日付を切り替えて過去の号も読めます。">
+<meta property="og:title" content="oculus veritas">
 <meta property="og:description" content="為替・株式取引に効くニュースと、政権・議会・日銀の構造を毎日まとめる日報。日付を切り替えて過去の号も読めます。">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#0A1128">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230A1128'/%3E%3Cpath d='M10 46 L24 32 L34 40 L54 16' fill='none' stroke='%23D4AF37' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='54' cy='16' r='5' fill='%2300E5FF'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230A1128'/%3E%3Cpath d='M6 32 Q32 8 58 32 Q32 56 6 32Z' fill='none' stroke='%23D4AF37' stroke-width='4.5' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='32' r='10' fill='%2300E5FF'/%3E%3Ccircle cx='32' cy='32' r='4' fill='%230A1128'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho:wght@600;700;800&family=Oswald:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600;1,700&family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho:wght@600;700;800&family=Oswald:wght@500;600&display=swap">
 <style>
 html{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 body{margin:0}
@@ -63,7 +63,8 @@ button,select{font:inherit;color:inherit}
 .topbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
 .topbar-in{max-width:1120px;margin-inline:auto;padding-inline:20px;padding-block:10px;display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between}
 .brand{display:flex;gap:10px;align-items:baseline;min-width:0}
-.brand b{font-family:var(--f-display);font-weight:800;font-size:19px;letter-spacing:.02em;white-space:nowrap}
+.brand b{font-family:'Cormorant Garamond',var(--f-display);font-style:italic;font-weight:700;font-size:23px;letter-spacing:.04em;white-space:nowrap;display:flex;align-items:center;gap:8px}
+.brand b svg{width:26px;height:26px;flex:none}
 .brand span{font-size:11px;letter-spacing:.18em;color:var(--gold);font-weight:700;white-space:nowrap}
 .datenav{display:flex;gap:6px;align-items:center}
 .datenav button{background:var(--surface);border:1px solid var(--line);border-radius:8px;min-width:40px;height:38px;cursor:pointer;font-size:16px}
@@ -200,13 +201,63 @@ td{color:var(--ink2)}
 .empty h1{font-family:var(--f-display);font-size:24px;font-weight:700}
 .empty p{color:var(--ink2);max-width:40em}
 .deck{display:inline-flex;gap:8px;align-items:center;font-size:13.5px;font-weight:700}
+
+/* ---------- 資金の流れ（地図とアセット間フロー） ---------- */
+.mapbox{position:relative;background:var(--bg2);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.mapscroll{overflow-x:auto;scrollbar-width:thin}
+.mapbox svg{display:block;width:100%;min-width:760px;height:auto}
+.map-sea{fill:var(--bg2)} .map-land{fill:var(--surface2)} .map-border{fill:none;stroke:var(--line);stroke-width:.6}
+.map-reg{stroke:var(--bg2);stroke-width:.8;transition:fill .4s}
+.map-reg.nodata{fill:var(--surface2);stroke:var(--ink3);stroke-dasharray:3 3}
+.map-lab{font-family:var(--f-num);font-weight:600;font-size:22px;fill:var(--ink);paint-order:stroke;stroke:var(--bg2);stroke-width:5px;stroke-linejoin:round}
+.map-lab.sub{font-family:var(--f-body);font-size:15px;font-weight:700}
+.map-arc{fill:none;stroke:var(--gold);stroke-opacity:.35;stroke-width:1.5}
+.map-dot{fill:var(--gold)}
+.map-pin{fill:var(--cyan)}
+.maplegend{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;font-size:12.5px;color:var(--ink2);padding:10px 14px;border-top:1px solid var(--line);background:var(--surface)}
+.ramp{display:inline-block;width:120px;height:10px;border-radius:3px;background:linear-gradient(90deg,var(--down),var(--surface2),var(--up))}
+.flowgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.panel h3{font-size:15.5px;font-weight:700}
+.bars{display:flex;flex-direction:column;gap:6px}
+.bars li{display:grid;grid-template-columns:118px minmax(0,1fr) 72px;gap:10px;align-items:center;font-size:13.5px}
+.bars .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bars .nm b{font-family:var(--f-num);font-size:15px;letter-spacing:.04em;margin-right:6px}
+.bars .nm span{font-size:11.5px;color:var(--ink3)}
+.bars .track{position:relative;height:12px;background:var(--bg2);border-radius:3px}
+.bars .track::before{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;border-left:1px solid var(--ink3)}
+.bars .fill{position:absolute;top:0;bottom:0;border-radius:3px}
+.bars .v{font-family:var(--f-num);font-variant-numeric:tabular-nums;text-align:right;font-weight:600}
+.bars .v.up{color:var(--up)} .bars .v.down{color:var(--down)} .bars .v.na{color:var(--ink3);font-family:var(--f-body);font-size:12px;font-weight:500}
+.ring svg{display:block;width:100%;max-width:440px;margin-inline:auto;height:auto}
+.ring-node circle{stroke-width:2}
+.ring-node text{font-size:14px;font-weight:700;fill:var(--ink);text-anchor:middle}
+.ring-node text.v{font-family:var(--f-num);font-size:14px;font-weight:600}
+.ring-edge{fill:none;stroke-linecap:round}
+.ring-edge.guess{stroke-dasharray:5 5}
+.method{font-size:12.5px;color:var(--ink3);line-height:1.65}
+.method b{color:var(--ink2)}
+
+/* ---------- ニュース動画 ---------- */
+.vtabs{display:flex;flex-wrap:wrap;gap:6px}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.vcard{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.vframe{position:relative;aspect-ratio:16/9;background:#05080F;display:flex;align-items:center;justify-content:center}
+.vframe iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vplay{display:flex;flex-direction:column;gap:6px;align-items:center;background:transparent;border:0;cursor:pointer;color:#EEF2FA;padding:16px}
+.vplay .tri{width:58px;height:58px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center;color:#0A1128;font-size:22px;padding-left:4px}
+.vplay span{font-size:12.5px;color:#B7C3E0}
+.vmeta{padding:10px 14px;display:flex;flex-direction:column;gap:2px}
+.vmeta b{font-size:14.5px}
+.vmeta p{font-size:12.5px;color:var(--ink2)}
+.vmeta a{font-size:12.5px}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 </style>
 </head>
 <body>
 <header class="topbar">
   <div class="topbar-in">
-    <div class="brand"><b>政局×マーケット日報</b><span>@SOHO DAILY</span></div>
+    <div class="brand"><b><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M6 32 Q32 8 58 32 Q32 56 6 32Z" fill="none" stroke="var(--gold)" stroke-width="4.5" stroke-linejoin="round"/><circle cx="32" cy="32" r="10" fill="var(--cyan)"/><circle cx="32" cy="32" r="4" fill="var(--bg)"/></svg>oculus veritas</b><span>@SOHO DAILY</span></div>
     <div class="datenav">
       <button type="button" id="prevBtn" aria-label="前の日へ" disabled>‹</button>
       <label for="dateSel" hidden>表示する日付</label>
@@ -217,8 +268,10 @@ td{color:var(--ink2)}
   <nav class="secnav" aria-label="セクション">
     <ul>
       <li><a href="#shikyo">市況</a></li>
+      <li><a href="#flows">資金の流れ</a></li>
       <li><a href="#zairyo">材料</a></li>
       <li><a href="#news">ニュース</a></li>
+      <li><a href="#video">動画</a></li>
       <li><a href="#kinyu">金融政策</a></li>
       <li><a href="#kozo">政治構造</a></li>
       <li><a href="#keiro">伝達経路</a></li>
@@ -407,6 +460,156 @@ function secSources(b,s){var a=A(b.sources).map(O).concat(A(O(s).sources).map(O)
       h('p',{text:'毎日17:47ごろ（日本時間）に自動で更新されます。土日は市場が休みのため、週のまとめと翌週の日程を中心に更新します。'}),
       h('p',{text:'※本ページは情報提供を目的としたものであり、特定の金融商品の売買を推奨するものではありません。投資判断はご自身の責任でお願いいたします。'})])]);}
 
+/* ---------- 資金の流れ ---------- */
+var NS='http://www.w3.org/2000/svg';
+function sv(tag,attrs,kids){var e=document.createElementNS(NS,tag),k; for(k in attrs||{}){ if(attrs[k]!=null) e.setAttribute(k,attrs[k]); }
+  [].concat(kids==null?[]:kids).forEach(function(c){ if(c==null)return; e.appendChild(typeof c==='string'?document.createTextNode(c):c); }); return e;}
+var CUR=[['USD','米ドル'],['EUR','ユーロ'],['JPY','円'],['GBP','英ポンド'],['CHF','スイスフラン'],['CNY','人民元'],['AUD','豪ドル'],['CAD','カナダドル']];
+var ASSETS=[['equity','株式'],['bonds','国債'],['credit','信用'],['commodity','コモディティ','商品'],['crypto','暗号資産'],['cash','現金'],['fx','通貨（ドル）','通貨']];
+var anim={list:[],raf:0,visible:true,io:null};
+var reduceMotion=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function numv(v){ if(typeof v==='string') v=parseFloat(v.replace('−','-')); return (typeof v==='number'&&isFinite(v))?v:null; }
+function fmt(v,dp,unit){ if(v==null)return 'データなし'; return (v>0?'+':v<0?'−':'±')+Math.abs(v).toFixed(dp)+(unit||''); }
+function pctFromChange(m){ if(!m||m.carried)return null; var mm=S(m.change).match(/([+\-−]?)(\d+(?:\.\d+)?)%/); if(!mm)return null;
+  var v=parseFloat(mm[2]); if(mm[1]==='-'||mm[1]==='−'||(!mm[1]&&S(m.dir)==='down')) v=-v; return v; }
+function prevNum(id,date){ for(var i=0;i<st.list.length;i++){ var e=st.list[i]; if(e.date>=date) continue; if(dayDiff(e.date,date)>7) return null;
+  var v=numv(O(e.nums)[id]); if(v!=null) return v; } return null; }
+function marketMap(b){ var o={}; A(b.markets).forEach(function(m){ m=O(m); if(m.id) o[S(m.id)]=m; }); return o; }
+// 1日の変化率（%）。各号の change 欄に書かれた騰落率を優先し、なければ前の号の値から計算する。
+function dayPct(b,mk,id){ var m=mk[id]; if(!m||m.carried) return null; var p=pctFromChange(m); if(p!=null&&id!=='jgb10y'&&id!=='usdjpy') return p;
+  var cur=numv(m.num), prev=prevNum(id,b.date); if(cur==null||prev==null||prev===0) return null; return (cur/prev-1)*100; }
+function deriveFlows(b){
+  var mk=marketMap(b), fl=O(b.flows), out={cur:{},assets:{},notes:{},explicit:false,asOf:'',basis:''};
+  if(A(fl.currencies).length||A(fl.assets).length){
+    out.explicit=true; out.asOf=S(fl.asOf); out.basis=S(fl.basis);
+    var r={USD:0}, n=0, sum=0, c;
+    A(fl.currencies).forEach(function(x){ x=O(x); var v=numv(x.pctVsUsd); if(x.code&&v!=null){ r[S(x.code)]=v; } if(x.code&&x.note) out.notes[S(x.code)]=S(x.note); });
+    for(c in r){ sum+=r[c]; n++; } if(n>1) for(c in r) out.cur[c]=r[c]-sum/n;
+    A(fl.assets).forEach(function(x){ x=O(x); var v=numv(x.pct); if(x.id&&v!=null) out.assets[S(x.id)]=v; if(x.id&&x.note) out.notes[S(x.id)]=S(x.note); });
+  }
+  // 明示データがない項目は、市況タイルの数値から計算する
+  var eq=['nikkei','topix','dow','nasdaq'].map(function(id){return dayPct(b,mk,id);}).filter(function(v){return v!=null;});
+  if(out.assets.equity==null&&eq.length){ out.assets.equity=eq.reduce(function(a,c){return a+c;},0)/eq.length; out.notes.equity='日経平均・TOPIX・NYダウ・ナスダックの騰落率の平均'; }
+  if(out.assets.bonds==null&&mk.jgb10y&&!mk.jgb10y.carried){ var y=numv(mk.jgb10y.num), yp=prevNum('jgb10y',b.date);
+    if(y!=null&&yp!=null){ var bp=(y-yp)*100; out.assets.bonds=-bp/5; out.notes.bonds='日本の長期金利 '+fmt(bp,1,'bp')+'（利回り低下＝債券に資金）'; } }
+  if(out.assets.commodity==null){ var w=dayPct(b,mk,'wti'); if(w!=null){ out.assets.commodity=w; out.notes.commodity='WTI原油の騰落率（'+S(mk.wti.asOf)+'）'; } }
+  if(out.assets.crypto==null){ var bt=dayPct(b,mk,'btc'); if(bt!=null){ out.assets.crypto=bt; out.notes.crypto='ビットコインの騰落率'; } }
+  var uj=dayPct(b,mk,'usdjpy');
+  if(out.assets.fx==null&&uj!=null){ out.assets.fx=uj; out.notes.fx='ドル円の変化率（ドルの強さの目安）'; }
+  if(!Object.keys(out.cur).length&&uj!=null){ out.cur.USD=uj/2; out.cur.JPY=-uj/2; out.notes.USD=out.notes.JPY='ドル円 '+fmt(uj,2,'%')+'（2通貨の相対値）'; }
+  return out;
+}
+// 資金が減った側から増えた側へ、量に応じて割り振る（輸送問題の簡易版）
+function pairFlows(scores,fallback){
+  var src=[],dst=[],k; for(k in scores){ var v=scores[k]; if(v<-0.02) src.push({k:k,v:-v}); else if(v>0.02) dst.push({k:k,v:v}); }
+  src.sort(function(a,b){return b.v-a.v;}); dst.sort(function(a,b){return b.v-a.v;});
+  var edges=[];
+  var i=0,j=0; while(i<src.length&&j<dst.length){ var w=Math.min(src[i].v,dst[j].v); if(w>0.005) edges.push({from:src[i].k,to:dst[j].k,w:w,guess:false});
+    src[i].v-=w; dst[j].v-=w; if(src[i].v<=0.005)i++; if(dst[j].v<=0.005)j++; }
+  // 受け皿（出どころ）がデータにない残りは、現金・様子見と仮定して破線で描く
+  if(fallback&&scores[fallback]==null){
+    src.forEach(function(x){ if(x.v>0.005) edges.push({from:x.k,to:fallback,w:x.v,guess:true}); });
+    dst.forEach(function(x){ if(x.v>0.005) edges.push({from:fallback,to:x.k,w:x.v,guess:true}); });
+  }
+  return edges;
+}
+function tint(v,scale){ if(v==null) return null; var a=Math.min(1,Math.abs(v)/scale); return 'color-mix(in srgb, '+(v>=0?'var(--up)':'var(--down)')+' '+Math.round(20+a*70)+'%, var(--surface2))'; }
+function particles(group,pathEl,w,color,maxW){
+  var n=Math.max(2,Math.min(12,Math.round(2+10*w/maxW))), r=2+3*w/maxW, dots=[],i;
+  for(i=0;i<n;i++){ var c=sv('circle',{r:r.toFixed(1),fill:color}); group.appendChild(c); dots.push({el:c,off:i/n}); }
+  anim.list.push({p:pathEl,len:0,dots:dots,speed:0.00012+0.00010*w/maxW});
+}
+function tick(t){ anim.raf=0; if(!anim.visible||document.hidden) return;
+  anim.list.forEach(function(a){ if(!a.p.isConnected) return; a.dots.forEach(function(d){ var u=(t*a.speed+d.off)%1, pt=a.p.getPointAtLength(u*a.len);
+    d.el.setAttribute('cx',pt.x.toFixed(1)); d.el.setAttribute('cy',pt.y.toFixed(1)); d.el.setAttribute('opacity',(Math.sin(u*Math.PI)*0.9+0.1).toFixed(2)); }); });
+  anim.raf=requestAnimationFrame(tick); }
+function startAnim(root){ if(anim.raf) cancelAnimationFrame(anim.raf); anim.raf=0;
+  anim.list.forEach(function(a){ try{ a.len=a.p.getTotalLength(); }catch(e){ a.len=0; } });
+  if(reduceMotion){ anim.list.forEach(function(a){ a.dots.forEach(function(d){ var pt=a.p.getPointAtLength(d.off*a.len); d.el.setAttribute('cx',pt.x); d.el.setAttribute('cy',pt.y); }); }); return; }
+  if(anim.io) anim.io.disconnect();
+  if('IntersectionObserver' in window){ anim.io=new IntersectionObserver(function(es){ anim.visible=es.some(function(e){return e.isIntersecting;}); if(anim.visible&&!anim.raf) anim.raf=requestAnimationFrame(tick); }); anim.io.observe(root); }
+  anim.raf=requestAnimationFrame(tick); }
+document.addEventListener('visibilitychange',function(){ if(!document.hidden&&anim.list.length&&!anim.raf&&!reduceMotion) anim.raf=requestAnimationFrame(tick); });
+function arcPath(x1,y1,x2,y2,bend){ var mx=(x1+x2)/2, my=(y1+y2)/2, dx=x2-x1, dy=y2-y1, d=Math.sqrt(dx*dx+dy*dy)||1;
+  var cx=mx-dy/d*d*bend, cy=my+dx/d*d*bend; return 'M'+x1.toFixed(1)+' '+y1.toFixed(1)+' Q'+cx.toFixed(1)+' '+cy.toFixed(1)+' '+x2.toFixed(1)+' '+y2.toFixed(1); }
+function worldMap(f,mk){
+  var W=st.world; if(!W) return h('div',{class:'mapbox'},h('p',{class:'method',text:'地図を読み込んでいます。'}));
+  var svg=sv('svg',{viewBox:'0 0 '+W.w+' '+W.h,role:'img','aria-label':'世界地図。通貨の強弱を色で、弱い通貨から強い通貨への資金の向きを光の粒で表示'});
+  svg.appendChild(sv('path',{d:W.sphere,class:'map-sea'})); svg.appendChild(sv('path',{d:W.fill,class:'map-land'})); svg.appendChild(sv('path',{d:W.borders,class:'map-border'}));
+  CUR.forEach(function(c){ var r=O(W.regions)[c[0]]; if(!r) return; var v=f.cur[c[0]], col=tint(v,0.6);
+    var p=sv('path',{d:r.d,class:'map-reg'+(col?'':' nodata')}); if(col) p.style.fill=col; p.appendChild(sv('title',null,c[1]+' '+(v==null?'データなし':fmt(v,2,'%')))); svg.appendChild(p); });
+  var arcs=sv('g'), dots=sv('g'); svg.appendChild(arcs); svg.appendChild(dots);
+  var edges=pairFlows(f.cur,null), maxW=edges.reduce(function(a,e){return Math.max(a,e.w);},0)||1;
+  edges.forEach(function(e,i){ var a=W.regions[e.from], z=W.regions[e.to]; if(!a||!z) return;
+    var p=sv('path',{d:arcPath(a.x,a.y,z.x,z.y,(i%2?-1:1)*0.22),class:'map-arc'}); arcs.appendChild(p); particles(dots,p,e.w,'var(--gold)',maxW); });
+  CUR.forEach(function(c){ var r=O(W.regions)[c[0]], v=f.cur[c[0]]; if(!r||v==null) return;
+    svg.appendChild(sv('circle',{cx:r.x,cy:r.y,r:5,class:'map-dot'}));
+    svg.appendChild(sv('text',{x:r.x+9,y:r.y-6,class:'map-lab'},c[0]+' '+fmt(v,2,'%'))); });
+  var eqUS=[dayPct({date:st._d},mk,'dow'),dayPct({date:st._d},mk,'nasdaq')].filter(function(v){return v!=null;}),
+      eqJP=[dayPct({date:st._d},mk,'nikkei'),dayPct({date:st._d},mk,'topix')].filter(function(v){return v!=null;});
+  function avg(a){return a.length?a.reduce(function(s,c){return s+c;},0)/a.length:null;}
+  [['USD','米国株',avg(eqUS)],['JPY','日本株',avg(eqJP)]].forEach(function(x){ var r=O(W.regions)[x[0]]; if(!r||x[2]==null) return;
+    svg.appendChild(sv('text',{x:r.x+9,y:r.y+16,class:'map-lab sub'},x[1]+' '+fmt(x[2],2,'%'))); });
+  var pts=O(W.points);
+  if(f.assets.commodity!=null&&pts.OIL){ svg.appendChild(sv('circle',{cx:pts.OIL[0],cy:pts.OIL[1],r:5,class:'map-pin'})); svg.appendChild(sv('text',{x:pts.OIL[0]+9,y:pts.OIL[1]+6,class:'map-lab sub'},'原油 '+fmt(f.assets.commodity,2,'%'))); }
+  if(f.assets.crypto!=null&&pts.BTC){ svg.appendChild(sv('circle',{cx:pts.BTC[0],cy:pts.BTC[1],r:5,class:'map-pin'})); svg.appendChild(sv('text',{x:pts.BTC[0]+9,y:pts.BTC[1]+6,class:'map-lab sub'},'暗号資産 '+fmt(f.assets.crypto,2,'%'))); }
+  return h('div',{class:'mapbox'},[h('div',{class:'mapscroll'},svg), h('div',{class:'maplegend'},[h('span',null,[h('span',{class:'ramp'}),' 弱い ← 通貨の強さ → 強い']), h('span',{text:'● 光の粒：弱い通貨から強い通貨へ'}), h('span',{text:'破線の国：データなし'})])]);
+}
+function currencyBars(f){
+  var vals=CUR.map(function(c){return {c:c,v:f.cur[c[0]]};}); vals.sort(function(a,b){ if(a.v==null)return 1; if(b.v==null)return -1; return b.v-a.v; });
+  var mx=vals.reduce(function(a,x){return Math.max(a,Math.abs(x.v||0));},0)||1;
+  return h('div',{class:'panel'},[h('h3',{text:'通貨の強弱'}),
+    h('ul',{class:'bars'},vals.map(function(x){ var fill=null;
+      if(x.v!=null){ fill=h('span',{class:'fill'}); var wpc=50*Math.abs(x.v)/mx; fill.style.width=wpc.toFixed(1)+'%'; fill.style.left=(x.v>=0?50:50-wpc).toFixed(1)+'%'; fill.style.background=x.v>=0?'var(--up)':'var(--down)'; }
+      return h('li',{title:S(f.notes[x.c[0]])},[h('span',{class:'nm'},[h('b',{text:x.c[0]}),h('span',{text:x.c[1]})]), h('span',{class:'track'},fill),
+        h('span',{class:'v '+(x.v==null?'na':x.v>=0?'up':'down'),text:fmt(x.v,2,'%')})]); })),
+    h('p',{class:'method',text:f.explicit?'各通貨の対ドル変化率から、8通貨の平均との差を出しています。':'この号には主要通貨の横断データがないため、ドル円の変化率だけで米ドルと円を比べています。'})]);
+}
+function assetRing(f){
+  var R=150,C=210, pos={}, n=ASSETS.length, svg=sv('svg',{viewBox:'0 0 420 420',role:'img','aria-label':'アセット間の資金移動'});
+  ASSETS.forEach(function(a,i){ var t=-Math.PI/2+2*Math.PI*i/n; pos[a[0]]={x:C+R*Math.cos(t),y:C+R*Math.sin(t)}; });
+  var edges=pairFlows(f.assets,'cash'), maxW=edges.reduce(function(a,e){return Math.max(a,e.w);},0)||1, eg=sv('g'), dg=sv('g'), ng=sv('g');
+  edges.forEach(function(e){ var a=pos[e.from], z=pos[e.to]; if(!a||!z) return;
+    var p=sv('path',{d:arcPath(a.x,a.y,z.x,z.y,0.18),class:'ring-edge'+(e.guess?' guess':''),stroke:'var(--gold)','stroke-opacity':'0.35','stroke-width':(1+5*e.w/maxW).toFixed(1)});
+    eg.appendChild(p); particles(dg,p,e.w,e.guess?'var(--ink3)':'var(--gold)',maxW); });
+  ASSETS.forEach(function(a){ var p=pos[a[0]], v=f.assets[a[0]], col=v==null?'var(--surface2)':(v>=0?'var(--up)':'var(--down)');
+    var g=sv('g',{class:'ring-node'}); g.appendChild(sv('circle',{cx:p.x,cy:p.y,r:30,fill:'var(--surface)',stroke:col,'stroke-dasharray':v==null?'4 4':null}));
+    g.appendChild(sv('text',{x:p.x,y:p.y-2},a[2]||a[1])); g.appendChild(sv('text',{x:p.x,y:p.y+16,class:'v',fill:v==null?'var(--ink3)':col},v==null?'—':fmt(v,1,'')));
+    g.appendChild(sv('title',null,a[1]+'：'+(v==null?'データなし':fmt(v,2,'')+(f.notes[a[0]]?'（'+f.notes[a[0]]+'）':'')))); ng.appendChild(g); });
+  svg.appendChild(eg); svg.appendChild(dg); svg.appendChild(ng);
+  var guess=edges.some(function(e){return e.guess;});
+  return h('div',{class:'panel ring'},[h('h3',{text:'アセット間の資金移動'}), svg,
+    h('ul',{class:'facts'},ASSETS.filter(function(a){return f.assets[a[0]]!=null;}).map(function(a){return h('li',{text:a[1]+'　'+fmt(f.assets[a[0]],2,a[0]==='bonds'?'':'%')+(f.notes[a[0]]?'：'+f.notes[a[0]]:'')});})),
+    guess?h('p',{class:'method',text:'破線は受け皿（または出どころ）がデータにないため、現金・様子見と仮定した流れです。'}):null]);
+}
+function secFlows(b){
+  anim.list=[]; st._d=b.date;
+  var f=deriveFlows(b), any=Object.keys(f.cur).length||Object.keys(f.assets).length; if(!any) return null;
+  var mk=marketMap(b);
+  return h('section',{id:'flows'},[secHead('世界の資金の流れ',f.explicit?('通貨・資産の横断データ'+(f.asOf?'（'+f.asOf+'）':'')):'市況の数値から自動で計算した目安'),
+    worldMap(f,mk), h('div',{class:'flowgrid'},[currencyBars(f),assetRing(f)]),
+    h('p',{class:'method'},[h('b',{text:'読み方　'}),'値動きの向きを「資金が移った」とみなして描いた図で、実際の資金フロー統計ではありません。国債は利回りの低下を資金の流入として扱い、5bpを1ポイントに換算しています。',
+      f.basis?' '+f.basis:'', ' 色と粒の量は1日の変化の大きさに比例します。'])]);
+}
+
+/* ---------- ニュース動画 ---------- */
+var vstate={tab:null,playing:{},node:null};
+function secVideos(){
+  if(vstate.node) return vstate.node;
+  var v=O(st.videos), regions=A(v.regions).map(O).filter(function(r){return A(r.channels).length;}); if(!regions.length) return null;
+  if(!vstate.tab||!regions.some(function(r){return r.name===vstate.tab;})) vstate.tab=regions[0].name;
+  var cur=regions.filter(function(r){return r.name===vstate.tab;})[0];
+  var tabs=h('div',{class:'vtabs chips',role:'group','aria-label':'地域を選ぶ'},regions.map(function(r){
+    var btn=h('button',{type:'button',class:'chip','aria-pressed':String(r.name===vstate.tab),text:r.name}); btn.addEventListener('click',function(){vstate.tab=r.name; vstate.node=null; render();}); return btn;}));
+  var grid=h('div',{class:'vgrid'},A(cur.channels).map(O).filter(function(c){return /^UC[\w-]{22}$/.test(S(c.channelId));}).map(function(c){
+    var id=S(c.channelId), live='https://www.youtube.com/channel/'+id+'/live', frame=h('div',{class:'vframe'});
+    function play(){ frame.textContent=''; frame.appendChild(h('iframe',{src:'https://www.youtube-nocookie.com/embed/live_stream?channel='+id+'&autoplay=1&mute=1&playsinline=1',title:S(c.name)+'のライブ配信',allow:'autoplay; encrypted-media; picture-in-picture',allowfullscreen:true,loading:'lazy',referrerpolicy:'strict-origin-when-cross-origin'})); vstate.playing[id]=1; }
+    if(vstate.playing[id]) play(); else { var btn=h('button',{type:'button',class:'vplay','aria-label':S(c.name)+'のライブ配信を再生'},[h('span',{class:'tri',text:'▶'}),h('span',{text:'クリックで再生（YouTube・消音で開始）'})]); btn.addEventListener('click',play); frame.appendChild(btn); }
+    return h('div',{class:'vcard'},[frame, h('div',{class:'vmeta'},[h('b',{text:c.name}), c.desc?h('p',{text:c.desc}):null, link('YouTubeで開く',live)])]); }));
+  return vstate.node=h('section',{id:'video'},[secHead('ニュース動画','各局のYouTubeライブ配信。配信していない時間は再生できません'), tabs, grid,
+    h('p',{class:'method',text:S(v.note)||'動画は各放送局がYouTubeで公開している配信を、YouTubeの埋め込み機能でそのまま表示しています。埋め込みを許可していない配信は「YouTubeで開く」から視聴してください。'})]);
+}
+
 /* ---------- render ---------- */
 function syncNav(b){
   var sig=st.list.map(function(x){return x.date+(S(x.status)==='provisional'?'p':'');}).join('|');
@@ -427,8 +630,9 @@ function render(){
   var b=cache[e.date];
   if(b===undefined){ loadDay(e.date); return emptyState(jpDate(e.date)+'号を読み込んでいます','少しお待ちください。'); }
   if(b===null) return emptyState('この号を読み込めませんでした','時間をおいてページを開き直すか、別の日付を選んでください。');
-  var s=st.structure, parts=[masthead(b,st.list[0]),secMarkets(b),secDrivers(b),secNews(b),secMonetary(s),secStructure(s),secChannels(s),secWatch(b),secCal(b),secProse(b,s),secSources(b,s)];
+  var s=st.structure, flows=secFlows(b), parts=[masthead(b,st.list[0]),secMarkets(b),flows,secDrivers(b),secNews(b),secVideos(),secMonetary(s),secStructure(s),secChannels(s),secWatch(b),secCal(b),secProse(b,s),secSources(b,s)];
   app.textContent=''; parts.forEach(function(p){if(p)app.appendChild(p);});
+  if(flows){ startAnim(flows); var ms=flows.querySelector('.mapscroll'); if(ms&&ms.scrollWidth>ms.clientWidth) ms.scrollLeft=(ms.scrollWidth-ms.clientWidth)*0.5; }
 }
 sel.addEventListener('change',function(){st.picked=sel.value; st.filter='すべて'; render(); window.scrollTo(0,0);});
 prevBtn.addEventListener('click',function(){var b=current(),i=st.list.indexOf(b); if(i<st.list.length-1){st.picked=st.list[i+1].date; st.filter='すべて'; render();}});
@@ -436,7 +640,10 @@ nextBtn.addEventListener('click',function(){var b=current(),i=st.list.indexOf(b)
 
 /* ---------- data ---------- */
 var cache={}, pending={};
-function getJSON(path){ return fetch(path+'?v='+Math.floor(Date.now()/3e5),{cache:'no-store'}).then(function(r){ if(!r.ok) throw new Error(String(r.status)); return r.json(); }); }
+var EMB=(function(){ var el=document.getElementById('ov-data'); if(!el) return null; try{ return JSON.parse(el.textContent); }catch(e){ return null; } })();
+function getJSON(path){
+  if(EMB){ var key=path.replace(/^\.\//,''); return Object.prototype.hasOwnProperty.call(EMB,key)?Promise.resolve(EMB[key]):Promise.reject(new Error('404')); }
+  return fetch(path+'?v='+Math.floor(Date.now()/3e5),{cache:'no-store'}).then(function(r){ if(!r.ok) throw new Error(String(r.status)); return r.json(); }); }
 function loadDay(d){ if(pending[d])return; pending[d]=1;
   getJSON('data/briefings/'+d+'.json').then(function(x){cache[d]=(x&&validDate(x.date)&&typeof x.headline==='string')?x:null;},function(){cache[d]=null;})
     .then(function(){delete pending[d]; render();}); }
@@ -447,6 +654,8 @@ function start(){
     st.list=list; st.db='ready'; render();
   },function(){st.db='error';render();});
   getJSON('data/structure.json').then(function(s){st.structure=O(s);render();},function(){});
+  getJSON('assets/world.json').then(function(w){st.world=O(w).regions?w:null; if(st.world) render();},function(){});
+  getJSON('data/videos.json').then(function(v){st.videos=O(v); vstate.node=null; render();},function(){});
 }
 start();
 })();

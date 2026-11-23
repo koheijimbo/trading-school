@@ -1,6 +1,6 @@
-# 政局×マーケット日報
+# oculus veritas
 
-為替・株式取引に効くニュースと、政権・議会・日銀の構造を毎日まとめる日報です。
+為替・株式取引に効くニュースと、政権・議会・日銀の構造、世界の資金の流れを毎日まとめる日報です（旧名：政局×マーケット日報）。
 このブランチ（`gh-pages`）の内容が GitHub Pages でそのまま公開されます。
 
 公開URL: https://koheijimbo.github.io/trading-school/
@@ -12,9 +12,13 @@
 | `index.html` | ページ本体。下のデータを読み込んで表示する |
 | `data/briefings/YYYY-MM-DD.json` | その日の号。1日1ファイル |
 | `data/structure.json` | 政権・議会・日銀の構造。人事や議席が動いた日だけ直す |
+| `data/videos.json` | 「ニュース動画」に並べるYouTubeのライブ配信（地域・局名・チャンネルID）。手で編集してよい |
+| `assets/world.json` | 「世界の資金の流れ」の地図（SVGのパスを書き出したもの）。`scripts/build_map.mjs` で作る |
+| `oculus-veritas.html` | ページとすべてのデータを1つにまとめたHTML。サーバーなしで開ける。取り込みのたびに作り直す |
 | `data/index.json` | 号の一覧。手で編集せず、下のスクリプトで作り直す |
 | `scripts/build_index.py` | `data/index.json` を作り直し、データの形を検査する |
 | `scripts/import_export.py` | Claude 上の控えから書き出した号を `data/` に取り込む |
+| `scripts/build_standalone.py` | `oculus-veritas.html` を作り直す |
 
 ## 更新の流れ
 
@@ -23,8 +27,25 @@
 3. Claude が控えを書き出し、`python3 scripts/import_export.py <書き出し先>` で `data/` に取り込み、このブランチにコミットしてプッシュする
 4. 1〜2分で公開URLに反映される
 
-`scripts/import_export.py` は取り込みのあと `scripts/build_index.py` も実行する。
+`scripts/import_export.py` は取り込みのあと `scripts/build_index.py` と `scripts/build_standalone.py` も実行する。
 号のファイルを手で直した場合は `python3 scripts/build_index.py` を実行してからコミットする。
+
+## 世界の資金の流れ
+
+号に `flows` があればそれを使い、なければ市況タイル（日経平均・TOPIX・NYダウ・ナスダック・長期金利・WTI・ドル円、あれば btc）の数値から自動で計算する。
+
+```json
+"flows": {
+  "asOf": "11/24 17時",
+  "basis": "対ドル変化率は前日17時比（出典: …）",
+  "currencies": [{"code": "EUR", "pctVsUsd": -0.21}, {"code": "JPY", "pctVsUsd": 0.15}],
+  "assets": [{"id": "credit", "pct": -0.3, "note": "米ハイイールド債ETF（HYG）"}, {"id": "crypto", "pct": 1.8, "note": "ビットコイン"}]
+}
+```
+
+- `currencies` の `code` は USD 以外の EUR, JPY, GBP, CHF, CNY, AUD, CAD。`pctVsUsd` はその通貨が対ドルで何%上がったか（円高なら +）
+- `assets` の `id` は equity, bonds, credit, commodity, crypto, cash, fx。`pct` は1日の騰落率（%）。bonds だけは「−（10年債利回りの変化bp）÷5」（利回り低下なら +）
+- 図は値動きの向きを資金の移動とみなした目安で、資金フロー統計ではない
 
 ## 注意
 

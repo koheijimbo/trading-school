@@ -17,6 +17,7 @@ import re
 import sys
 
 import build_index
+import build_standalone
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
@@ -91,7 +92,8 @@ def main() -> int:
         for line in errors:
             print("NG:", line, file=sys.stderr)
         return 1
-    return build_index.main()
+    code = build_index.main()
+    return code or build_standalone.main()
 
 
 if __name__ == "__main__":
