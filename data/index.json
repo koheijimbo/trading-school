@@ -1,6 +1,80 @@
 {
-  "generatedAt": "2026-11-17T23:08:35+09:00",
+  "generatedAt": "2026-11-23T22:06:16+09:00",
   "briefings": [
+    {
+      "date": "2026-11-23",
+      "status": "final",
+      "edition": "確定版",
+      "headline": "祝日の先物は1870円安、文科相の進退は攻防の山場に",
+      "nums": {
+        "usdjpy": 159,
+        "wti": 83.02
+      }
+    },
+    {
+      "date": "2026-11-22",
+      "status": "final",
+      "edition": "週末版",
+      "headline": "来週は米PCEと都区部CPI、国会は文科相の進退が焦点",
+      "nums": {}
+    },
+    {
+      "date": "2026-11-21",
+      "status": "final",
+      "edition": "週末版",
+      "headline": "AI株売りの一週間、ナスダック5%安で円は158円台へ",
+      "nums": {
+        "usdjpy": 158.43,
+        "wti": 83.98,
+        "dow": 48147.33,
+        "nasdaq": 22617.73
+      }
+    },
+    {
+      "date": "2026-11-20",
+      "status": "final",
+      "edition": "確定版",
+      "headline": "日経平均3007円安で歴代5位の下げ、AI株売りで円高に",
+      "nums": {
+        "nikkei": 56436.65,
+        "topix": 3674.22,
+        "usdjpy": 159.2,
+        "jgb10y": 2.767,
+        "wti": 83.21,
+        "dow": 49097.06,
+        "nasdaq": 23879.2
+      }
+    },
+    {
+      "date": "2026-11-19",
+      "status": "final",
+      "edition": "確定版",
+      "headline": "アンソロピック上場期待で日経平均は続伸、ドル円は159円台後半へ",
+      "nums": {
+        "nikkei": 59444.21,
+        "topix": 3822.47,
+        "usdjpy": 159.7,
+        "jgb10y": 2.82,
+        "wti": 83.26,
+        "dow": 50198.17,
+        "nasdaq": 24429.88
+      }
+    },
+    {
+      "date": "2026-11-18",
+      "status": "final",
+      "edition": "確定版",
+      "headline": "エヌビディア好決算で日経平均は3日ぶり反発、ドル円は159円台前半でもみ合い",
+      "nums": {
+        "nikkei": 59024.28,
+        "topix": 3824,
+        "usdjpy": 159.36,
+        "jgb10y": 2.859,
+        "wti": 86.01,
+        "dow": 50759.42,
+        "nasdaq": 24328.38
+      }
+    },
     {
       "date": "2026-11-17",
       "status": "final",

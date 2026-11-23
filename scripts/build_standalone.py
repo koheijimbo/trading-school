@@ -23,7 +23,7 @@ def load(rel):
 def main() -> int:
     html = (ROOT / "index.html").read_text(encoding="utf-8")
     data = {}
-    for rel in ("data/index.json", "data/structure.json", "data/videos.json", "assets/world.json"):
+    for rel in ("data/index.json", "data/structure.json", "data/videos.json", "assets/world.json", "data/market/market.json"):
         doc = load(rel)
         if doc is not None:
             data[rel] = doc

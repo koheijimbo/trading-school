@@ -17,6 +17,7 @@ import re
 import sys
 
 import build_index
+import build_market
 import build_standalone
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -79,6 +80,15 @@ def main() -> int:
         result = write_if_changed(ROOT / "data" / "briefings" / f"{date}.json", normalize(doc))
         print(f"{result}: {date} {doc.get('edition', '')} {doc['headline']}")
 
+    closes = src / "market" / "closes.json"
+    if closes.exists():
+        try:
+            doc = json.loads(closes.read_text(encoding="utf-8"))
+            assert isinstance(doc.get("series"), dict) and doc["series"].get("UUP", {}).get("d")
+            print(f"{write_if_changed(ROOT / 'data' / 'market' / 'closes.json', doc)}: 市場データ（{doc['series']['UUP']['d'][-1]}まで）")
+        except (OSError, ValueError, AssertionError) as exc:
+            errors.append(f"market/closes.json: 形が正しくありません ({exc})")
+
     structure = src / "structure" / "current.json"
     if structure.exists():
         try:
@@ -93,7 +103,7 @@ def main() -> int:
             print("NG:", line, file=sys.stderr)
         return 1
     code = build_index.main()
-    return code or build_standalone.main()
+    return code or build_market.main() or build_standalone.main()
 
 
 if __name__ == "__main__":

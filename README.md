@@ -30,6 +30,17 @@
 `scripts/import_export.py` は取り込みのあと `scripts/build_index.py` と `scripts/build_standalone.py` も実行する。
 号のファイルを手で直した場合は `python3 scripts/build_index.py` を実行してからコミットする。
 
+## テクニカル・総合採点・通貨の動き（data/market/）
+
+| パス | 内容 |
+|---|---|
+| `data/market/closes.json` | 日足終値の蓄積（通貨ETF FXY/FXE/FXB、GLD、UUP、BTC-USD、SPY、IEF、TIP、HYG）と、ECB参照レート（主要7通貨）。毎日の定時タスクが Claude 上の控え（collection `market` / doc `closes`）に追記し、「日報を公開して」のときにここへ取り込む |
+| `data/market/market.json` | `scripts/build_market.py` が closes.json から作る。日付ごとの SMA20/50/200 の方向、主要通貨の対ドル変化、信用・暗号資産・ドルの騰落、ドル円・ユーロドル・金・ビットコインの総合採点 |
+
+- ページは号の日付より前で最も新しい日のデータを使う（例：11/23（月）の号は 11/20（金）の米国終値）
+- ドル円・ユーロドル・ポンドドル・金・ドル指数は米国上場ETFの終値で代用（ドル円は FXY の逆数）。方向を見るためのもので、実際のレートとは少しずれる
+- 採点は機械的なルール（`scripts/build_market.py` の METHOD）で、売買の推奨ではない
+
 ## 世界の資金の流れ
 
 号に `flows` があればそれを使い、なければ市況タイル（日経平均・TOPIX・NYダウ・ナスダック・長期金利・WTI・ドル円、あれば btc）の数値から自動で計算する。
