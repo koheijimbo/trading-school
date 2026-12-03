@@ -27,6 +27,8 @@ def main() -> int:
         doc = load(rel)
         if doc is not None:
             data[rel] = doc
+    for path in sorted((ROOT / "data" / "tech").glob("*.json")):
+        data[f"data/tech/{path.name}"] = json.loads(path.read_text(encoding="utf-8"))
     for path in sorted((ROOT / "data" / "briefings").glob("*.json")):
         data[f"data/briefings/{path.name}"] = json.loads(path.read_text(encoding="utf-8"))
     payload = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")

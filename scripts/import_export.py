@@ -85,9 +85,27 @@ def main() -> int:
         try:
             doc = json.loads(closes.read_text(encoding="utf-8"))
             assert isinstance(doc.get("series"), dict) and doc["series"].get("UUP", {}).get("d")
+            # 公開側にだけある ECB参照レート（手で足した日など）は残す。同じ日付は書き出し側を優先
+            cur = ROOT / "data" / "market" / "closes.json"
+            if cur.exists():
+                old = json.loads(cur.read_text(encoding="utf-8")).get("ecb", {})
+                doc["ecb"] = dict(sorted({**old, **doc.get("ecb", {})}.items()))
             print(f"{write_if_changed(ROOT / 'data' / 'market' / 'closes.json', doc)}: 市場データ（{doc['series']['UUP']['d'][-1]}まで）")
         except (OSError, ValueError, AssertionError) as exc:
             errors.append(f"market/closes.json: 形が正しくありません ({exc})")
+
+    tech = src / "tech" / "daily.json"
+    if tech.exists():
+        try:
+            doc = json.loads(tech.read_text(encoding="utf-8"))
+            asof = str(doc.get("asOf", ""))
+            assert DATE_RE.match(asof) and isinstance(doc.get("rows"), list) and doc["rows"]
+            tdir = ROOT / "data" / "tech"
+            print(f"{write_if_changed(tdir / f'{asof}.json', doc)}: 日足テクニカル早見表（{asof}）")
+            dates = sorted(p.stem for p in tdir.glob("*.json") if DATE_RE.match(p.stem))
+            write_if_changed(tdir / "index.json", {"dates": dates})
+        except (OSError, ValueError, AssertionError) as exc:
+            errors.append(f"tech/daily.json: 形が正しくありません ({exc})")
 
     structure = src / "structure" / "current.json"
     if structure.exists():

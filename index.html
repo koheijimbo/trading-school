@@ -248,6 +248,50 @@ td{color:var(--ink2)}
 .factors .fs{grid-row:span 2;font-family:var(--f-num);font-size:16px;font-weight:600}
 .factors b{color:var(--ink);font-size:13px}
 
+/* ---------- 日足テクニカル早見表（9銘柄） ---------- */
+.stack{display:flex;flex-direction:column;gap:20px}
+.tq-chips{display:flex;gap:7px;flex-wrap:wrap}
+.tq-chip{font-family:var(--f-num);font-size:11.5px;letter-spacing:.04em;border:1px solid var(--line);border-radius:999px;padding:2px 10px;color:var(--ink3);white-space:nowrap}
+.tq-chip.on{border-color:var(--cyan);color:var(--cyan)}
+.tq-group{display:flex;flex-direction:column;gap:10px}
+.tq-ghead{display:flex;align-items:baseline;gap:10px;border-bottom:1px solid var(--line);padding-bottom:6px}
+.tq-ghead h3{font-family:var(--f-display);font-size:16px;font-weight:700}
+.tq-ghead span{font-family:var(--f-num);font-size:11.5px;letter-spacing:.05em;color:var(--ink3)}
+.tq-grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+.tq-card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 15px 13px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.tq-name{display:flex;align-items:baseline;justify-content:space-between;gap:9px;min-width:0}
+.tq-name b{font-family:var(--f-display);font-size:16px;font-weight:700;white-space:nowrap}
+.tq-name i{font-style:normal;font-family:var(--f-num);font-size:10.5px;letter-spacing:.05em;color:var(--ink3);white-space:nowrap}
+.tq-price{display:flex;align-items:flex-end;gap:10px;flex-wrap:wrap}
+.tq-price .v{font-family:var(--f-num);font-size:26px;font-weight:600;line-height:1;font-variant-numeric:tabular-nums}
+.tq-price .d{font-family:var(--f-num);font-size:14px;font-weight:500;font-variant-numeric:tabular-nums;padding-bottom:2px}
+.tq-price .d.up{color:var(--up)} .tq-price .d.down{color:var(--down)} .tq-price .d.flat{color:var(--ink3)}
+.tq-basis{font-size:11px;color:var(--ink3);line-height:1.5;margin-top:-5px}
+.tq-spark{position:relative;height:42px}
+.tq-spark svg{display:block;width:100%;height:42px;overflow:visible}
+.tq-spark .ln{fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.tq-spark .cur{stroke:var(--ink3);stroke-width:1;stroke-dasharray:2 3;opacity:0;vector-effect:non-scaling-stroke}
+.tq-spark .hit{fill:transparent;cursor:crosshair}
+.tq-tip{position:absolute;pointer-events:none;background:var(--bg2);color:var(--ink);border:1px solid var(--line);border-radius:7px;padding:2px 8px;font-family:var(--f-num);font-size:11px;white-space:nowrap;opacity:0;transform:translate(-50%,-125%);z-index:3}
+.tq-mas{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:9px;overflow:hidden}
+.tq-mas div{background:var(--surface2);padding:6px 4px;text-align:center;display:flex;flex-direction:column;gap:1px}
+.tq-mas u{text-decoration:none;font-family:var(--f-num);font-size:10px;letter-spacing:.04em;color:var(--ink3)}
+.tq-mas b{font-family:var(--f-num);font-size:12.5px;font-weight:500;font-variant-numeric:tabular-nums;color:var(--ink2)}
+.tq-mas s{text-decoration:none;font-size:11px;font-weight:700}
+.tq-mas s.above{color:var(--up)} .tq-mas s.below{color:var(--down)} .tq-mas s.on{color:var(--ink3)}
+.tq-facts{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.tq-tag{font-size:11.5px;border:1px solid var(--line);border-radius:999px;padding:1px 10px;color:var(--ink2);white-space:nowrap}
+.tq-tag.up{border-color:var(--up);color:var(--up)} .tq-tag.down{border-color:var(--down);color:var(--down)} .tq-tag.algn{border-style:dashed}
+.tq-tag .n{font-family:var(--f-num);font-variant-numeric:tabular-nums;font-weight:500}
+.tq-rng{display:flex;flex-direction:column;gap:5px}
+.tq-rng .trk{position:relative;height:9px;border-radius:999px;background:var(--surface2);border:1px solid var(--line)}
+.tq-rng .trk em{position:absolute;inset:0 auto 0 0;border-radius:999px;background:color-mix(in srgb,var(--cyan) 26%,transparent)}
+.tq-rng .trk i{position:absolute;top:50%;width:11px;height:11px;border-radius:50%;background:var(--cyan);border:2px solid var(--surface);transform:translate(-50%,-50%)}
+.tq-rng .lbl{display:flex;justify-content:space-between;gap:8px;font-family:var(--f-num);font-size:10.5px;letter-spacing:.03em;color:var(--ink3);font-variant-numeric:tabular-nums}
+.tq-rng .lbl b{color:var(--ink2);font-weight:500}
+.tq-brk{font-size:11.5px;color:var(--warn);border:1px solid var(--warn);border-radius:999px;padding:1px 10px;align-self:flex-start}
+.tq-warn{font-size:11.5px;color:var(--gold);line-height:1.6}
+
 /* ---------- ニュース動画 ---------- */
 .vtabs{display:flex;flex-wrap:wrap;gap:6px}
 .vgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
@@ -280,6 +324,7 @@ td{color:var(--ink2)}
       <li><a href="#shikyo">市況</a></li>
       <li><a href="#score">総合採点</a></li>
       <li><a href="#tech">テクニカル</a></li>
+      <li><a href="#quick">早見表</a></li>
       <li><a href="#flows">資金の流れ</a></li>
       <li><a href="#zairyo">材料</a></li>
       <li><a href="#news">ニュース</a></li>
@@ -637,6 +682,68 @@ function secScores(b){
     h('p',{class:'method',text:S(O(O(st.market).method).fundamental)+' '+S(O(O(st.market).method).total)})]);
 }
 
+/* ---------- 日足テクニカル早見表（9銘柄。別ページの tech/daily を公開時に写したもの） ---------- */
+function techSnapFor(date){ var ds=A(O(st.techIdx).dates).filter(function(d){return S(d)<=date;}).sort(); return ds.length?ds[ds.length-1]:null; }
+function tqPct(v){ return (typeof v!=='number'||!isFinite(v))?'—':(v>0?'+':v<0?'−':'')+Math.abs(v).toFixed(2)+'%'; }
+function tqSigned(x){ var t=S(x); return t.charAt(0)==='-'?'−'+t.slice(1):(parseFloat(t)>0?'+':'')+t; }
+function tqSpark(pairs,dir){
+  var W=300,H=42,PAD=3, vals=pairs.map(function(p){return numv(p[1]);}).filter(function(v){return v!=null;}); if(vals.length<2) return null;
+  var mn=Math.min.apply(null,vals), mx=Math.max.apply(null,vals), span=(mx-mn)||1, n=pairs.length;
+  var x=function(i){return (i/(n-1))*W;}, y=function(v){return PAD+(1-(v-mn)/span)*(H-PAD*2);};
+  var col=dir==='up'?'var(--up)':dir==='down'?'var(--down)':'var(--ink3)';
+  var pts=pairs.map(function(p,i){return x(i).toFixed(1)+','+y(numv(p[1])).toFixed(1);}).join(' ');
+  var svg=sv('svg',{viewBox:'0 0 '+W+' '+H,preserveAspectRatio:'none',role:'img','aria-label':'直近'+n+'本の終値。最安 '+mn+' 最高 '+mx});
+  svg.appendChild(sv('polygon',{points:'0,'+H+' '+pts+' '+W+','+H,fill:'color-mix(in srgb,'+col+' 13%,transparent)'}));
+  svg.appendChild(sv('polyline',{class:'ln',points:pts,stroke:col}));
+  var cur=sv('line',{class:'cur',y1:0,y2:H}); svg.appendChild(cur);
+  svg.appendChild(sv('circle',{cx:x(n-1),cy:y(numv(pairs[n-1][1])),r:3.5,fill:col}));
+  svg.appendChild(sv('rect',{class:'hit',x:0,y:0,width:W,height:H}));
+  var tip=h('div',{class:'tq-tip'}), box=h('div',{class:'tq-spark'},[svg,tip]);
+  function move(ev){ var r=svg.getBoundingClientRect(), cx=(ev.touches?ev.touches[0].clientX:ev.clientX)-r.left,
+      i=Math.max(0,Math.min(n-1,Math.round(cx/r.width*(n-1)))), p=pairs[i];
+    tip.textContent=S(p[0]).slice(5).replace('-','/')+'  '+p[1]; tip.style.left=(x(i)/W*100)+'%'; tip.style.top=(y(numv(p[1]))/H*100)+'%'; tip.style.opacity='1';
+    cur.setAttribute('x1',x(i)); cur.setAttribute('x2',x(i)); cur.style.opacity='1'; }
+  function out(){ tip.style.opacity='0'; cur.style.opacity='0'; }
+  box.addEventListener('mousemove',move); box.addEventListener('mouseleave',out);
+  box.addEventListener('touchstart',move,{passive:true}); box.addEventListener('touchmove',move,{passive:true}); box.addEventListener('touchend',out);
+  return box;
+}
+var TQ_SIDE={above:'上',below:'下',on:'線上'}, TQ_SLOPE={up:'↑',down:'↓',flat:'→'}, TQ_TREND={up:'↑ 上',down:'↓ 下',flat:'→ 横ばい'};
+function tqCard(r){
+  var ma=A(r.ma).map(O), rg=O(r.range60), rsi=numv(r.rsi), pos=numv(rg.posPct); if(pos==null) pos=50; pos=Math.max(0,Math.min(100,pos));
+  var kids=[h('div',{class:'tq-name'},[h('b',{text:r.name}),h('i',{text:S(r.sym)})]),
+    h('div',{class:'tq-price'},[h('span',{class:'v',text:S(r.now)}),h('span',{class:'d '+S(r.dir),text:tqSigned(r.change)+'  '+tqPct(numv(r.changePct))})]),
+    h('p',{class:'tq-basis',text:'現在値 '+S(r.date)+'（未確定）／直近の確定終値 '+S(r.settledDate)+' '+S(r.settled)+' と比べた変化'})];
+  var sp=tqSpark(A(r.spark).filter(function(p){return Array.isArray(p)&&p.length>1;}),S(r.dir)); if(sp) kids.push(sp);
+  kids.push(h('div',{class:'tq-mas'},ma.map(function(m){
+    if(!m.available) return h('div',null,[h('u',{text:S(m.n)+'日線'}),h('b',{text:'—'}),h('s',{text:''})]);
+    return h('div',null,[h('u',{text:S(m.n)+'日線'}),h('b',{text:S(m.valueText)}),h('s',{class:S(m.side),text:(TQ_SIDE[m.side]||'')+' '+(TQ_SLOPE[m.slope]||'')})]); })));
+  var tags=[h('span',{class:'tq-tag '+(r.trend==='up'?'up':r.trend==='down'?'down':''),text:'方向 '+(TQ_TREND[r.trend]||'—')})];
+  if(rsi!=null) tags.push(h('span',{class:'tq-tag'},['RSI(14) ',h('span',{class:'n',text:rsi.toFixed(1)}),' · '+(rsi<30?'30未満':rsi>70?'70超':'30〜70')]));
+  if(r.align==='all-above') tags.push(h('span',{class:'tq-tag algn up',text:'3本すべて上'})); else if(r.align==='all-below') tags.push(h('span',{class:'tq-tag algn down',text:'3本すべて下'}));
+  kids.push(h('div',{class:'tq-facts'},tags));
+  var em=h('em'), dot=h('i'); em.style.width=pos+'%'; dot.style.left=pos+'%';
+  var trk=h('div',{class:'trk',role:'img','aria-label':'直近60営業日のレンジ '+S(rg.lo)+' から '+S(rg.hi)+' のうち '+pos+'% の位置'},[em,dot]);
+  var rk=[trk,h('div',{class:'lbl'},[h('span',null,['安値 ',h('b',{text:S(rg.lo)})]),h('span',null,[h('b',{text:pos+'%'}),' の位置']),h('span',null,['高値 ',h('b',{text:S(rg.hi)})])])];
+  if(rg.breakout==='below') rk.push(h('span',{class:'tq-brk',text:'60日レンジを下に抜けています'})); else if(rg.breakout==='above') rk.push(h('span',{class:'tq-brk',text:'60日レンジを上に抜けています'}));
+  kids.push(h('div',{class:'tq-rng'},rk));
+  if(r.warn) kids.push(h('p',{class:'tq-warn',text:'⚠ '+S(r.warn)}));
+  return h('div',{class:'tq-card'},kids);
+}
+function secTechQuick(b){
+  var snap=techSnapFor(b.date); if(!snap) return null;
+  var d=cache['data/tech/'+snap+'.json'];
+  if(!d){ if(!pending['tq'+snap]){ pending['tq'+snap]=1; getJSON('data/tech/'+snap+'.json').then(function(x){ cache['data/tech/'+snap+'.json']=O(x); render(); },function(){}); } return null; }
+  var rows=A(d.rows).map(O); if(!rows.length) return null;
+  var chips=h('div',{class:'tq-chips'},[d.tf?h('span',{class:'tq-chip on',text:S(d.tf)}):null, d.asOf?h('span',{class:'tq-chip',text:'現在値 '+S(d.asOf)}):null,
+    d.settledAsOf?h('span',{class:'tq-chip',text:'確定足 '+S(d.settledAsOf)+' まで'}):null]);
+  var groups=A(d.groups).map(O).map(function(g){ var rs=rows.filter(function(r){return r.group===g.id;}); if(!rs.length) return null;
+    return h('div',{class:'tq-group'},[h('div',{class:'tq-ghead'},[h('h3',{text:S(g.name)}),h('span',{text:rs.length+' 銘柄'})]),h('div',{class:'tq-grid'},rs.map(tqCard))]); });
+  var fails=A(d.failed).map(O).map(function(f){ return h('p',{class:'method',text:'⚠ '+S(f.name)+' は取得できませんでした（'+S(f.reason)+'）。推定値は入れていません。'}); });
+  return h('section',{id:'quick'},[secHead('日足テクニカル早見表',S(d.asOf)+' 時点・9銘柄・25/75/200日線'), chips, h('div',{class:'stack'},groups.concat(fails)),
+    h('p',{class:'method',text:[S(d.caption),S(d.freshness),d.excluded?'MAVWAPを載せていない理由：'+S(d.excluded):'',d.source?'出典：'+S(d.source)+'。':''].filter(Boolean).join(' ')})]);
+}
+
 /* ---------- ニュース動画 ---------- */
 var vstate={tab:null,playing:{},node:null};
 function secVideos(){
@@ -675,7 +782,7 @@ function render(){
   var b=cache[e.date];
   if(b===undefined){ loadDay(e.date); return emptyState(jpDate(e.date)+'号を読み込んでいます','少しお待ちください。'); }
   if(b===null) return emptyState('この号を読み込めませんでした','時間をおいてページを開き直すか、別の日付を選んでください。');
-  var s=st.structure, flows=secFlows(b), parts=[masthead(b,st.list[0]),secMarkets(b),secScores(b),secTechnical(b),flows,secDrivers(b),secNews(b),secVideos(),secMonetary(s),secStructure(s),secChannels(s),secWatch(b),secCal(b),secProse(b,s),secSources(b,s)];
+  var s=st.structure, flows=secFlows(b), parts=[masthead(b,st.list[0]),secMarkets(b),secScores(b),secTechnical(b),secTechQuick(b),flows,secDrivers(b),secNews(b),secVideos(),secMonetary(s),secStructure(s),secChannels(s),secWatch(b),secCal(b),secProse(b,s),secSources(b,s)];
   app.textContent=''; parts.forEach(function(p){if(p)app.appendChild(p);});
   if(flows){ startAnim(flows); var ms=flows.querySelector('.mapscroll'); if(ms&&ms.scrollWidth>ms.clientWidth) ms.scrollLeft=(ms.scrollWidth-ms.clientWidth)*0.5; }
 }
@@ -700,6 +807,7 @@ function start(){
   },function(){st.db='error';render();});
   getJSON('data/structure.json').then(function(s){st.structure=O(s);render();},function(){});
   getJSON('assets/world.json').then(function(w){st.world=O(w).regions?w:null; if(st.world) render();},function(){});
+  getJSON('data/tech/index.json').then(function(t){st.techIdx=O(t); render();},function(){});
   getJSON('data/market/market.json').then(function(m){st.market=O(m); render();},function(){});
   getJSON('data/videos.json').then(function(v){st.videos=O(v); vstate.node=null; render();},function(){});
 }
